@@ -10,7 +10,21 @@ LO4 mini-project: Software Solution Planning and Git Implementation.
 - Student profile management (administrators)
 
 ## Status
-Sprint 2 complete: login and student profiles work.
+Sprint 2 complete: login and student profiles work. Try them with the demo accounts below.
+
+## Demo accounts (fictional test data)
+| Username  | Password  | Role     |
+|-----------|-----------|----------|
+| admin     | Admin@123 | admin    |
+| lecturer1 | Teach@123 | lecturer |
+| s001      | Study@123 | student  |
+
+## How to run
+```
+python app.py                 # creates sms.db with demo data on first run
+python -m unittest -v         # run all tests
+```
+Requires Python 3.8+ only (standard library: sqlite3, hashlib, csv).
 
 ## Project structure
 ```
