@@ -1,6 +1,6 @@
-"""Grade recording (FR03)."""
+"""Grade recording and viewing (FR03, FR04)."""
 
-from sms.auth import require
+from sms.auth import require, AuthError
 from sms.students import get_student
 
 PASS_MARK = 40
@@ -20,3 +20,17 @@ def record_grade(conn, user, student_id, module, mark):
     conn.execute("INSERT OR REPLACE INTO grades VALUES (?, ?, ?, ?)",
                  (student_id, module.strip().upper(), mark, user["username"]))
     conn.commit()
+
+
+def view_own_results(conn, user):
+    """Students can only see their own results."""
+    require(user, "view_own_results")
+    row = conn.execute("SELECT student_id FROM students WHERE username = ?",
+                       (user["username"],)).fetchone()
+    if row is None:
+        raise AuthError("No student profile is linked to this account")
+    results = [dict(r) for r in conn.execute(
+        "SELECT module, mark FROM grades WHERE student_id = ? ORDER BY module", (row["student_id"],))]
+    for r in results:
+        r["result"] = "Pass" if r["mark"] >= PASS_MARK else "Fail"
+    return row["student_id"], results
