@@ -8,9 +8,11 @@ LO4 mini-project: Software Solution Planning and Git Implementation.
 - Project structure and planning documents
 - Secure login with salted password hashing and account lockout
 - Student profile management (administrators)
+- Grade recording (lecturers) and results viewing (students)
+- Module reports with CSV export
 
 ## Status
-Sprint 2 complete: login and student profiles work.
+Sprint 3 complete: all four core features work (login, profiles, grades, reports).
 
 ## Project structure
 ```
