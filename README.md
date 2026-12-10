@@ -7,6 +7,10 @@ LO4 mini-project: Software Solution Planning and Git Implementation.
 ## Features
 - Project structure and planning documents
 - Secure login with salted password hashing and account lockout
+- Student profile management (administrators)
+
+## Status
+Sprint 2 complete: login and student profiles work.
 
 ## Project structure
 ```
