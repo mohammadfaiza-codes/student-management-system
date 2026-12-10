@@ -4,6 +4,7 @@ import hashlib
 import hmac
 import secrets
 
+MAX_ATTEMPTS = 3
 ITERATIONS = 100_000
 
 PERMISSIONS = {
@@ -34,13 +35,24 @@ def create_user(conn, username, password, role):
 
 
 def login(conn, username, password):
-    """Check the credentials and return the user."""
+    """Check the credentials and return the user; lock the account after 3 failures."""
     row = conn.execute("SELECT * FROM users WHERE username = ?", (username,)).fetchone()
     if row is None:
         raise AuthError("Invalid username or password")
+    if row["locked"]:
+        raise AuthError("Account locked after too many failed attempts - contact an administrator")
     pw_hash, _ = hash_password(password, row["salt"])
     if not hmac.compare_digest(pw_hash, row["password_hash"]):
-        raise AuthError("Invalid username or password")
+        attempts = row["failed_attempts"] + 1
+        locked = int(attempts >= MAX_ATTEMPTS)
+        conn.execute("UPDATE users SET failed_attempts = ?, locked = ? WHERE username = ?",
+                     (attempts, locked, username))
+        conn.commit()
+        if locked:
+            raise AuthError("Account locked after too many failed attempts - contact an administrator")
+        raise AuthError(f"Invalid username or password ({MAX_ATTEMPTS - attempts} attempt(s) left)")
+    conn.execute("UPDATE users SET failed_attempts = 0 WHERE username = ?", (username,))
+    conn.commit()
     return {"username": row["username"], "role": row["role"]}
 
 

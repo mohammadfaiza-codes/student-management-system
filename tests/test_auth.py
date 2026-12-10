@@ -22,6 +22,13 @@ class TestAuth(unittest.TestCase):
         self.assertEqual(len(row["password_hash"]), 64)
         self.assertNotEqual(hash_password("x")[1], hash_password("x")[1])   # random salt
 
+    def test_account_locks_after_three_failures(self):              # NFR01
+        for _ in range(3):
+            with self.assertRaises(AuthError):
+                login(self.conn, "s001", "bad")
+        with self.assertRaisesRegex(AuthError, "locked"):
+            login(self.conn, "s001", "Study@123")                    # even the right password
+
     def test_role_permissions(self):                                # FR06
         with self.assertRaises(AuthError):
             require(STUDENT, "record_grade")
