@@ -8,13 +8,16 @@ import sys
 
 from sms.auth import login, AuthError
 from sms.database import get_connection, init_db
+from sms.grades import record_grade, view_own_results
+from sms.reports import module_report, export_report
 from sms.seed import seed_demo
 from sms.students import add_student, update_student, list_students
 
 MENUS = {
-    "admin": [("1", "List students"), ("2", "Add student"), ("3", "Update student"), ("0", "Log out")],
-    "lecturer": [("1", "List students"), ("0", "Log out")],
-    "student": [("0", "Log out")],
+    "admin": [("1", "List students"), ("2", "Add student"), ("3", "Update student"),
+              ("4", "Module report"), ("0", "Log out")],
+    "lecturer": [("1", "List students"), ("2", "Record grade"), ("3", "Module report"), ("0", "Log out")],
+    "student": [("1", "View my results"), ("0", "Log out")],
 }
 
 
@@ -33,6 +36,16 @@ def show_students(conn, user):
         print(f"{s['student_id']:<6}{s['name']:<16}{s['course']:<18}{s['email']}")
 
 
+def show_report(conn, user):
+    report = module_report(conn, user, ask("Module code: "))
+    print(f"\nREPORT {report['module']}: {report['students']} students | average {report['average']} | "
+          f"passed {report['passed']} ({report['pass_rate']}%)")
+    print(f"Highest: {report['highest']['name']} ({report['highest']['mark']}) | "
+          f"Lowest: {report['lowest']['name']} ({report['lowest']['mark']})")
+    path = export_report(report, f"report_{report['module']}.csv")
+    print(f"Saved {path}")
+
+
 def handle(conn, user, choice):
     role = user["role"]
     if role == "admin" and choice == "1" or role == "lecturer" and choice == "1":
@@ -45,6 +58,16 @@ def handle(conn, user, choice):
         update_student(conn, user, sid, course=ask("New course (blank = keep): "),
                        email=ask("New email (blank = keep): "))
         print("Student updated.")
+    elif role == "lecturer" and choice == "2":
+        record_grade(conn, user, ask("Student ID: "), ask("Module code: "), ask("Mark (0-100): "))
+        print("Grade recorded.")
+    elif choice == "4" and role == "admin" or choice == "3" and role == "lecturer":
+        show_report(conn, user)
+    elif role == "student" and choice == "1":
+        sid, results = view_own_results(conn, user)
+        print(f"\nResults for {sid}:")
+        for r in results or [{"module": "-", "mark": "-", "result": "no grades yet"}]:
+            print(f"  {r['module']:<8}{r['mark']:>6}  {r['result']}")
     else:
         print("Invalid option.")
 
