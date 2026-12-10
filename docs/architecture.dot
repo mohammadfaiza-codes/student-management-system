@@ -1,0 +1,30 @@
+digraph A {
+  graph [rankdir=TB, fontname="Arial", nodesep=0.4, ranksep=0.55, bgcolor="white", pad=0.3, compound=true];
+  node  [fontname="Arial", fontsize=11, shape=box, style="rounded,filled", color="#1F3864", fillcolor="#EEF2F8", penwidth=1.3];
+  edge  [fontname="Arial", fontsize=9.5, color="#33415c", arrowsize=0.7];
+
+  users [label="Users\nAdministrator · Lecturer · Student", shape=box, style="filled", fillcolor="#1F3864", fontcolor="white"];
+
+  subgraph cluster_ui { label="Presentation layer (User Interface)"; fontname="Arial Bold"; fontsize=12; style="rounded,dashed"; color="#7F8EA8";
+    app [label="app.py\nlogin screen + role-based menus"]; }
+
+  subgraph cluster_logic { label="Application logic layer (business rules & validation)"; fontname="Arial Bold"; fontsize=12; style="rounded,dashed"; color="#7F8EA8";
+    auth [label="auth.py\nlogin, hashing, lockout,\npermissions"];
+    stud [label="students.py\nprofile management\n+ validation"];
+    grad [label="grades.py\nrecord marks,\nview own results"];
+    rep  [label="reports.py\nmodule statistics,\nCSV export"]; }
+
+  subgraph cluster_data { label="Data layer"; fontname="Arial Bold"; fontsize=12; style="rounded,dashed"; color="#7F8EA8";
+    db   [label="database.py\nconnection + schema"];
+    sql  [label="SQLite database (sms.db)\nusers · students · grades", shape=cylinder, fillcolor="#FFF4E5", color="#C0392B"];
+    csv  [label="Report files\nreport_<MODULE>.csv", shape=note, fillcolor="#FFF4E5", color="#C0392B"]; }
+
+  users -> app [label=" input / output"];
+  app -> auth [label=" credentials"];
+  app -> stud; app -> grad; app -> rep [label=" requests"];
+  stud -> auth [label=" permission\n check", style=dashed];
+  grad -> auth [style=dashed]; rep -> auth [style=dashed];
+  auth -> db; stud -> db; grad -> db; rep -> db [label=" SQL queries"];
+  db -> sql [label=" read / write", dir=both];
+  rep -> csv [label=" export"];
+}
