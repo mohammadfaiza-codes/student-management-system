@@ -6,6 +6,7 @@ LO4 mini-project: Software Solution Planning and Git Implementation.
 
 ## Features
 - Project structure and planning documents
+- Secure login with salted password hashing and account lockout
 
 ## Project structure
 ```
