@@ -40,13 +40,18 @@ def test_unknown_and_known_users_get_the_same_message(conn):
     assert messages[0] == messages[1]
 
 
-def test_unknown_user_takes_as_long_as_a_known_user(conn):
-    def timed(username):
-        start = time.perf_counter()
-        with pytest.raises(AuthError):
-            login(conn, username, "wrong-password")
-        return time.perf_counter() - start
-    unknown, known = timed("ghost"), timed("admin")
+def test_unknown_user_takes_as_long_as_a_known_user(conn, admin):
+    def fastest(username, runs=5):
+        """Best of several runs: the minimum is the least noisy timing."""
+        times = []
+        for _ in range(runs):
+            start = time.perf_counter()
+            with pytest.raises(AuthError):
+                login(conn, username, "wrong-password")
+            times.append(time.perf_counter() - start)
+            unlock_account(conn, admin, "admin")   # stop it locking
+        return min(times)
+    unknown, known = fastest("ghost"), fastest("admin")
     assert unknown > known / 3     # was ~250x faster before the fix
 
 
