@@ -60,3 +60,11 @@ def require(user, action):
     """Stop the action if the user's role does not allow it."""
     if action not in PERMISSIONS.get(user["role"], set()):
         raise AuthError(f"Permission denied: a {user['role']} cannot {action.replace('_', ' ')}")
+
+
+def unlock_account(conn, user, username):
+    raise NotImplementedError("planned in LO5")
+
+
+def list_locked_accounts(conn, user):
+    raise NotImplementedError("planned in LO5")

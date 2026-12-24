@@ -34,3 +34,7 @@ def view_own_results(conn, user):
     for r in results:
         r["result"] = "Pass" if r["mark"] >= PASS_MARK else "Fail"
     return row["student_id"], results
+
+
+def get_result(mark):
+    raise NotImplementedError("planned in LO5")
