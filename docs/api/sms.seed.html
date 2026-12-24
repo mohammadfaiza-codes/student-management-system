@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module sms.seed</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="sms.html" class="white">sms</a>.seed</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:sms/seed.py">sms/seed.py</a></td></tr></table>
+    <p><span class="code">Demo&nbsp;data&nbsp;so&nbsp;the&nbsp;prototype&nbsp;can&nbsp;be&nbsp;tried&nbsp;straight&nbsp;away.<br>
+&nbsp;<br>
+All&nbsp;people,&nbsp;emails&nbsp;and&nbsp;passwords&nbsp;here&nbsp;are&nbsp;fictional&nbsp;test&nbsp;data.</span></p>
+<p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-seed_demo"><strong>seed_demo</strong></a>(conn)</dt><dd><span class="code">Add&nbsp;the&nbsp;demo&nbsp;accounts&nbsp;and&nbsp;students&nbsp;to&nbsp;an&nbsp;empty&nbsp;database.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;conn&nbsp;(sqlite3.Connection):&nbsp;Open&nbsp;database&nbsp;connection.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;bool:&nbsp;``True``&nbsp;if&nbsp;demo&nbsp;data&nbsp;was&nbsp;added,&nbsp;``False``&nbsp;if&nbsp;the&nbsp;database<br>
+&nbsp;&nbsp;&nbsp;&nbsp;already&nbsp;had&nbsp;users&nbsp;(so&nbsp;real&nbsp;data&nbsp;is&nbsp;never&nbsp;overwritten).</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>DEMO_STUDENTS</strong> = [('S001', 'Aisha Rahman', 'BSc Computing', 's001@college.example', 's001'), ('S002', 'Omar Khalid', 'BSc Computing', 's002@college.example', 's002'), ('S003', 'Sara Ahmed', 'BSc Data Science', 's003@college.example', None)]<br>
+<strong>DEMO_USERS</strong> = [('admin', 'Admin@123', 'admin'), ('lecturer1', 'Teach@123', 'lecturer'), ('s001', 'Study@123', 'student'), ('s002', 'Study@123', 'student')]</td></tr></table>
+</body></html>

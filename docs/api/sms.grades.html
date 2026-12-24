@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module sms.grades</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="sms.html" class="white">sms</a>.grades</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:sms/grades.py">sms/grades.py</a></td></tr></table>
+    <p><span class="code">Grade&nbsp;recording,&nbsp;validation&nbsp;and&nbsp;viewing&nbsp;(FR03,&nbsp;FR04,&nbsp;NFR04).</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="math.html">math</a><br>
+</td><td class="multicolumn"><a href="re.html">re</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-get_result"><strong>get_result</strong></a>(mark)</dt><dd><span class="code">Return&nbsp;``"Pass"``&nbsp;if&nbsp;the&nbsp;mark&nbsp;reaches&nbsp;the&nbsp;pass&nbsp;mark,&nbsp;else&nbsp;``"Fail"``.<br>
+&nbsp;<br>
+This&nbsp;is&nbsp;the&nbsp;only&nbsp;place&nbsp;the&nbsp;pass/fail&nbsp;rule&nbsp;is&nbsp;written,&nbsp;so&nbsp;changing<br>
+``PASS_MARK``&nbsp;updates&nbsp;results&nbsp;and&nbsp;reports&nbsp;together.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;mark&nbsp;(float):&nbsp;A&nbsp;mark&nbsp;from&nbsp;0&nbsp;to&nbsp;100.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;str:&nbsp;``"Pass"``&nbsp;or&nbsp;``"Fail"``.</span></dd></dl>
+ <dl><dt><a name="-record_grade"><strong>record_grade</strong></a>(conn, user, student_id, module, mark)</dt><dd><span class="code">Record&nbsp;or&nbsp;correct&nbsp;a&nbsp;student's&nbsp;mark&nbsp;for&nbsp;a&nbsp;module&nbsp;(lecturers&nbsp;only).<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;conn&nbsp;(sqlite3.Connection):&nbsp;Open&nbsp;database&nbsp;connection.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;user&nbsp;(dict):&nbsp;The&nbsp;logged-in&nbsp;user.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;student_id&nbsp;(str):&nbsp;An&nbsp;existing&nbsp;student&nbsp;ID,&nbsp;e.g.&nbsp;``"S001"``.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;module&nbsp;(str):&nbsp;Module&nbsp;code,&nbsp;e.g.&nbsp;``"CS101"``.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;mark&nbsp;(str&nbsp;|&nbsp;int&nbsp;|&nbsp;float):&nbsp;Mark&nbsp;from&nbsp;0&nbsp;to&nbsp;100.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;AuthError:&nbsp;If&nbsp;the&nbsp;user&nbsp;is&nbsp;not&nbsp;a&nbsp;lecturer.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;If&nbsp;the&nbsp;student,&nbsp;module&nbsp;code&nbsp;or&nbsp;mark&nbsp;is&nbsp;not&nbsp;valid.</span></dd></dl>
+ <dl><dt><a name="-validate_mark"><strong>validate_mark</strong></a>(mark)</dt><dd><span class="code">Convert&nbsp;a&nbsp;mark&nbsp;to&nbsp;a&nbsp;float&nbsp;and&nbsp;check&nbsp;it&nbsp;is&nbsp;in&nbsp;range.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;mark&nbsp;(str&nbsp;|&nbsp;int&nbsp;|&nbsp;float):&nbsp;The&nbsp;mark&nbsp;as&nbsp;typed&nbsp;or&nbsp;passed&nbsp;in.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;float:&nbsp;The&nbsp;mark.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;If&nbsp;the&nbsp;mark&nbsp;is&nbsp;not&nbsp;a&nbsp;number&nbsp;from&nbsp;0&nbsp;to&nbsp;100.</span></dd></dl>
+ <dl><dt><a name="-validate_module"><strong>validate_module</strong></a>(code)</dt><dd><span class="code">Clean&nbsp;and&nbsp;check&nbsp;a&nbsp;module&nbsp;code.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;code&nbsp;(str):&nbsp;The&nbsp;code&nbsp;as&nbsp;typed,&nbsp;e.g.&nbsp;``"&nbsp;cs101&nbsp;"``.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;str:&nbsp;The&nbsp;code&nbsp;in&nbsp;upper&nbsp;case&nbsp;without&nbsp;spaces,&nbsp;e.g.&nbsp;``"CS101"``.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;If&nbsp;the&nbsp;code&nbsp;is&nbsp;blank&nbsp;or&nbsp;not&nbsp;like&nbsp;``CS101``.</span></dd></dl>
+ <dl><dt><a name="-view_own_results"><strong>view_own_results</strong></a>(conn, user)</dt><dd><span class="code">Return&nbsp;the&nbsp;logged-in&nbsp;student's&nbsp;own&nbsp;marks&nbsp;with&nbsp;Pass/Fail&nbsp;(FR04).<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;conn&nbsp;(sqlite3.Connection):&nbsp;Open&nbsp;database&nbsp;connection.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;user&nbsp;(dict):&nbsp;The&nbsp;logged-in&nbsp;student.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tuple[str,&nbsp;list[dict]]:&nbsp;The&nbsp;student&nbsp;ID&nbsp;and&nbsp;a&nbsp;list&nbsp;of<br>
+&nbsp;&nbsp;&nbsp;&nbsp;``{"module",&nbsp;"mark",&nbsp;"result"}``&nbsp;dictionaries,&nbsp;sorted&nbsp;by&nbsp;module.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;AuthError:&nbsp;If&nbsp;the&nbsp;user&nbsp;is&nbsp;not&nbsp;a&nbsp;student&nbsp;or&nbsp;has&nbsp;no&nbsp;linked&nbsp;profile.</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>MAX_MARK</strong> = 100<br>
+<strong>MIN_MARK</strong> = 0<br>
+<strong>MODULE_PATTERN</strong> = re.compile('^[A-Z]{2,6}[0-9]{2,4}$')<br>
+<strong>PASS_MARK</strong> = 40</td></tr></table>
+</body></html>

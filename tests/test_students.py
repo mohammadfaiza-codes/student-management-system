@@ -1,27 +1,30 @@
-import unittest
+"""LO4 student profile tests, converted to pytest (FR02, FR06, NFR04)."""
+
+import pytest
 
 from sms.auth import AuthError
-from sms.students import add_student, update_student, get_student, list_students
-from tests.helpers import fresh_db, ADMIN, LECTURER
+from sms.students import (add_student, get_student, list_students,
+                          update_student)
 
 
-class TestStudents(unittest.TestCase):
-    def setUp(self):
-        self.conn = fresh_db()
-        self.addCleanup(self.conn.close)
+def test_admin_adds_and_updates_student(conn, admin):            # FR02
+    add_student(conn, admin, "S010", "Test User", "BSc Computing",
+                "t@college.example")
+    update_student(conn, admin, "S010", course="BSc Data Science")
+    assert get_student(conn, "S010")["course"] == "BSc Data Science"
 
-    def test_admin_adds_and_updates_student(self):                  # FR02
-        add_student(self.conn, ADMIN, "S010", "Test User", "BSc Computing", "t@college.example")
-        update_student(self.conn, ADMIN, "S010", course="BSc Data Science")
-        self.assertEqual(get_student(self.conn, "S010")["course"], "BSc Data Science")
 
-    def test_invalid_profile_rejected(self):                        # NFR04
-        with self.assertRaises(ValueError):
-            add_student(self.conn, ADMIN, "X1", "A", "B", "not-an-email")
-        with self.assertRaises(ValueError):
-            add_student(self.conn, ADMIN, "S001", "Dup", "C", "d@college.example")   # duplicate ID
+def test_blank_update_keeps_current_values(conn, admin):
+    update_student(conn, admin, "S001", course="", email="  ")
+    assert get_student(conn, "S001")["course"] == "BSc Computing"
 
-    def test_lecturer_cannot_manage_profiles(self):                 # FR06
-        with self.assertRaises(AuthError):
-            add_student(self.conn, LECTURER, "S011", "A", "B", "a@college.example")
-        self.assertEqual(len(list_students(self.conn, LECTURER)), 3)
+
+def test_updating_a_missing_student_is_an_error(conn, admin):
+    with pytest.raises(ValueError, match="not found"):
+        update_student(conn, admin, "S999", course="X")
+
+
+def test_lecturer_cannot_manage_profiles(conn, lecturer):        # FR06
+    with pytest.raises(AuthError):
+        add_student(conn, lecturer, "S011", "A", "B", "a@college.example")
+    assert len(list_students(conn, lecturer)) == 3

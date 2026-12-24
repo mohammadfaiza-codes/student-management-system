@@ -1,0 +1,4 @@
+pytest
+coverage[toml]
+pycodestyle
+pyflakes

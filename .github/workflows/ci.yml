@@ -1,0 +1,65 @@
+# Continuous Integration for the Student Management System.
+# Runs automatically on every push and every pull request.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:          # manual run from the Actions tab
+
+jobs:
+  test:
+    name: Tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v5
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Install development tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+
+      - name: Run tests with coverage
+        run: |
+          python -m coverage run -m pytest -v
+          python -m coverage report          # fails below 90% (pyproject)
+          python -m coverage html            # browsable report for upload
+
+      - name: Check code style (PEP 8) and unused names
+        run: |
+          python -m pycodestyle app.py sms tests
+          python -m pyflakes app.py sms tests
+
+      - name: Smoke test - log in as each role and log out
+        run: |
+          printf 'admin\nAdmin@123\n1\n0\n' | python app.py ci.db
+          printf 'lecturer1\nTeach@123\n1\n0\n' | python app.py ci.db
+          printf 's001\nStudy@123\n1\n0\n' | python app.py ci.db
+
+      - name: Write coverage summary to the job page
+        if: always()
+        run: |
+          echo '### Coverage (Python ${{ matrix.python-version }})' >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          python -m coverage report >> "$GITHUB_STEP_SUMMARY" || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload coverage report
+        if: matrix.python-version == '3.14'
+        uses: actions/upload-artifact@v6
+        with:
+          name: coverage-report
+          path: htmlcov/

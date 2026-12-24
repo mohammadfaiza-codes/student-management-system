@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module sms.students</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="sms.html" class="white">sms</a>.students</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:sms/students.py">sms/students.py</a></td></tr></table>
+    <p><span class="code">Student&nbsp;profile&nbsp;management&nbsp;(FR02,&nbsp;NFR04).</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="re.html">re</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-add_student"><strong>add_student</strong></a>(conn, user, student_id, name, course, email, username=None)</dt><dd><span class="code">Add&nbsp;a&nbsp;new&nbsp;student&nbsp;profile&nbsp;(administrators&nbsp;only).<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;conn&nbsp;(sqlite3.Connection):&nbsp;Open&nbsp;database&nbsp;connection.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;user&nbsp;(dict):&nbsp;The&nbsp;logged-in&nbsp;user.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;student_id&nbsp;(str):&nbsp;New&nbsp;unique&nbsp;ID,&nbsp;e.g.&nbsp;``"S010"``.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;name&nbsp;(str):&nbsp;Full&nbsp;name.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;course&nbsp;(str):&nbsp;Course&nbsp;title.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;email&nbsp;(str):&nbsp;Email&nbsp;address.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;username&nbsp;(str,&nbsp;optional):&nbsp;Login&nbsp;account&nbsp;to&nbsp;link&nbsp;to&nbsp;the&nbsp;profile.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;AuthError:&nbsp;If&nbsp;the&nbsp;user&nbsp;is&nbsp;not&nbsp;an&nbsp;administrator.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;If&nbsp;a&nbsp;field&nbsp;is&nbsp;invalid&nbsp;or&nbsp;the&nbsp;ID&nbsp;already&nbsp;exists.</span></dd></dl>
+ <dl><dt><a name="-get_student"><strong>get_student</strong></a>(conn, student_id)</dt><dd><span class="code">Return&nbsp;one&nbsp;student&nbsp;profile&nbsp;as&nbsp;a&nbsp;dict,&nbsp;or&nbsp;``None``&nbsp;if&nbsp;not&nbsp;found.</span></dd></dl>
+ <dl><dt><a name="-list_students"><strong>list_students</strong></a>(conn, user)</dt><dd><span class="code">Return&nbsp;all&nbsp;student&nbsp;profiles,&nbsp;sorted&nbsp;by&nbsp;ID&nbsp;(admins&nbsp;and&nbsp;lecturers).<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;AuthError:&nbsp;If&nbsp;the&nbsp;role&nbsp;cannot&nbsp;view&nbsp;students.</span></dd></dl>
+ <dl><dt><a name="-update_student"><strong>update_student</strong></a>(conn, user, student_id, **changes)</dt><dd><span class="code">Change&nbsp;a&nbsp;student's&nbsp;name,&nbsp;course&nbsp;and/or&nbsp;email&nbsp;(administrators).<br>
+&nbsp;<br>
+Blank&nbsp;or&nbsp;missing&nbsp;values&nbsp;keep&nbsp;the&nbsp;current&nbsp;value.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;conn&nbsp;(sqlite3.Connection):&nbsp;Open&nbsp;database&nbsp;connection.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;user&nbsp;(dict):&nbsp;The&nbsp;logged-in&nbsp;user.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;student_id&nbsp;(str):&nbsp;The&nbsp;student&nbsp;to&nbsp;change.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;**changes:&nbsp;Any&nbsp;of&nbsp;``name``,&nbsp;``course``&nbsp;or&nbsp;``email``.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;AuthError:&nbsp;If&nbsp;the&nbsp;user&nbsp;is&nbsp;not&nbsp;an&nbsp;administrator.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;If&nbsp;the&nbsp;student&nbsp;does&nbsp;not&nbsp;exist&nbsp;or&nbsp;a&nbsp;value&nbsp;is&nbsp;invalid.</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>EMAIL_PATTERN</strong> = re.compile('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')<br>
+<strong>ID_PATTERN</strong> = re.compile('^S\\d{3,}$')<br>
+<strong>PROFILE_FIELDS</strong> = ('name', 'course', 'email')</td></tr></table>
+</body></html>
