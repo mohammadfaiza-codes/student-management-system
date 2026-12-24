@@ -5,7 +5,7 @@ import time
 
 import pytest
 
-from sms.auth import AuthError
+from sms.auth import AuthError, create_user
 from sms.grades import record_grade, view_own_results
 from sms.reports import export_report, module_report, report_filename
 from sms.students import add_student
@@ -26,7 +26,6 @@ def test_student_sees_only_own_results(graded, student):         # FR04
 
 
 def test_student_without_profile_is_told_clearly(conn, admin):
-    from sms.auth import create_user
     create_user(conn, "s099", "Study@123", "student")
     with pytest.raises(AuthError, match="No student profile"):
         view_own_results(conn, {"username": "s099", "role": "student"})
