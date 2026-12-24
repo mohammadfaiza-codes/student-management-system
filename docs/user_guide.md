@@ -24,7 +24,7 @@ Menu: `1. List students | 2. Add student | 3. Update student |
 |---|---|
 | See all students | Choose 1. |
 | Add a student | Choose 2, then type the ID (like `S010`), full name, course and email. |
-| Change a course or email | Choose 3, type the student ID, then the new course and/or email. Press Enter on a blank line to keep the current value. |
+| Change a name, course or email | Choose 3, type the student ID, then the new name, course and/or email. Press Enter on a blank line to keep the current value. |
 | Module report | Choose 4 and type the module code (like `CS101`). The report is shown and saved as `report_CS101.csv`, which opens in Excel. |
 | Unlock an account | Choose 5. The locked accounts are listed; type the username to unlock. The person can then log in again straight away. |
 

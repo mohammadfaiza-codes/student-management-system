@@ -63,6 +63,7 @@ def update_student_action(conn, user):
     """Ask which student to change and save the new details (FR02)."""
     student_id = ask("Student ID: ")
     update_student(conn, user, student_id,
+                   name=ask("New name (blank = keep): "),
                    course=ask("New course (blank = keep): "),
                    email=ask("New email (blank = keep): "))
     print("Student updated.")

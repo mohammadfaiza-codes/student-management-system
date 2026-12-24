@@ -105,9 +105,10 @@ def test_admin_adds_and_updates_student_from_menu(monkeypatch, capsys,
     code, out = run_app(monkeypatch, capsys, tmp_path, "admin", "Admin@123",
                         "2", "S020", "Mona Saleh", "BSc AI",
                         "mona@college.example",
-                        "3", "S020", "", "mona.s@college.example", "1", "0")
+                        "3", "S020", "Mona Al-Saleh", "",
+                        "mona.s@college.example", "1", "0")
     assert "Student added." in out and "Student updated." in out
-    assert "mona.s@college.example" in out
+    assert "Mona Al-Saleh" in out and "mona.s@college.example" in out
 
 
 def test_unlock_menu_when_nothing_is_locked(monkeypatch, capsys, tmp_path):
