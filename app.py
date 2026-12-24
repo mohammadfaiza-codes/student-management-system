@@ -106,6 +106,8 @@ def unlock_action(conn, user):
         return
     print("Locked accounts: " + ", ".join(locked))
     username = ask("Username to unlock: ")
+    if username not in locked:
+        raise ValueError(f"{username} is not locked")
     unlock_account(conn, user, username)
     print(f"{username} unlocked.")
 

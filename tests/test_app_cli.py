@@ -161,3 +161,14 @@ def test_end_to_end_as_a_real_program(tmp_path):
     assert result.returncode == 0
     assert "Welcome, admin (admin)" in result.stdout
     assert result.stderr == ""                       # no traceback
+
+
+def test_unlocking_an_account_that_is_not_locked(monkeypatch, capsys,
+                                                 tmp_path):
+    db = tmp_path / "test.db"
+    for _ in range(3):
+        run_app(monkeypatch, capsys, tmp_path, "s002", "bad", db=db)
+    code, out = run_app(monkeypatch, capsys, tmp_path, "admin", "Admin@123",
+                        "5", "s001", "0", db=db)       # typo: s001 not s002
+    assert "Error: s001 is not locked" in out
+    assert "unlocked." not in out
