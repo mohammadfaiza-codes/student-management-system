@@ -140,5 +140,6 @@ A red run blocks merging the pull request until it is fixed.
   testing only and must be changed before any real use.
 - Grades cannot be deleted, only corrected.
 - Reports are written to the current folder and replace an older report
-  for the same module.
+  for the same module (raised in code review #6 and deferred: a
+  timestamped file name is the planned fix).
 - No audit log of who unlocked an account.
