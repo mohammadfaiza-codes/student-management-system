@@ -104,7 +104,7 @@ No environment variables are needed.
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest                      # 83 tests
+python -m pytest                      # 84 tests
 python -m coverage run -m pytest && python -m coverage report
 ```
 

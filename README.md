@@ -78,7 +78,7 @@ The full walkthrough for each role, with troubleshooting, is in
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest                      # 83 tests
+python -m pytest                      # 84 tests
 python -m coverage run -m pytest      # with coverage
 python -m coverage report             # fails if coverage drops below 90%
 python -m pycodestyle app.py sms tests
