@@ -1,9 +1,5 @@
 """Tests for the command-line interface (app.py), using scripted input."""
 
-import sqlite3
-
-import pytest
-
 import app
 
 
@@ -31,8 +27,8 @@ def test_admin_lists_students(monkeypatch, capsys, tmp_path):     # normal
     assert "Aisha Rahman" in out and "Logged out." in out
 
 
-def test_lecturer_records_grade_and_saves_report(monkeypatch, capsys,
-                                                  tmp_path):
+def test_lecturer_records_grade_and_saves_report(
+        monkeypatch, capsys, tmp_path):
     code, out = run_app(monkeypatch, capsys, tmp_path,
                         "lecturer1", "Teach@123", "2", "S001", "cs101", "72",
                         "3", "CS101", "0")
@@ -104,5 +100,64 @@ def test_admin_unlocks_account_from_menu(monkeypatch, capsys, tmp_path):
     assert "Welcome, s002" in out
 
 
-def test_sqlite_module_is_still_importable():
-    assert sqlite3.sqlite_version
+def test_admin_adds_and_updates_student_from_menu(monkeypatch, capsys,
+                                                  tmp_path):
+    code, out = run_app(monkeypatch, capsys, tmp_path, "admin", "Admin@123",
+                        "2", "S020", "Mona Saleh", "BSc AI",
+                        "mona@college.example",
+                        "3", "S020", "", "mona.s@college.example", "1", "0")
+    assert "Student added." in out and "Student updated." in out
+    assert "mona.s@college.example" in out
+
+
+def test_unlock_menu_when_nothing_is_locked(monkeypatch, capsys, tmp_path):
+    code, out = run_app(monkeypatch, capsys, tmp_path, "admin", "Admin@123",
+                        "5", "0")
+    assert "No accounts are locked." in out
+
+
+def test_report_that_cannot_be_saved_shows_error(monkeypatch, capsys,
+                                                 tmp_path):
+    (tmp_path / "report_CS101.csv").mkdir()       # blocks the file name
+    code, out = run_app(monkeypatch, capsys, tmp_path,
+                        "lecturer1", "Teach@123", "2", "S001", "CS101", "60",
+                        "3", "CS101", "0")
+    assert "Error: could not save the file" in out and code == 0
+
+
+def test_password_is_hidden_in_a_real_terminal(monkeypatch):
+    monkeypatch.setattr("sys.stdin.isatty", lambda: True)
+    monkeypatch.setattr("getpass.getpass", lambda prompt: " Secret1 ")
+    assert app.ask("Password: ", secret=True) == "Secret1"
+
+
+def test_typed_input_is_not_echoed_in_a_real_terminal(monkeypatch, capsys):
+    monkeypatch.setattr("sys.stdin.isatty", lambda: True)
+    monkeypatch.setattr("builtins.input", lambda prompt: " admin ")
+    assert app.ask("Username: ") == "admin"
+    assert capsys.readouterr().out == ""
+
+
+def test_student_sees_marks_recorded_by_lecturer(monkeypatch, capsys,
+                                                 tmp_path):
+    db = tmp_path / "test.db"
+    run_app(monkeypatch, capsys, tmp_path, "lecturer1", "Teach@123",
+            "2", "S001", "CS101", "38.5", "0", db=db)
+    code, out = run_app(monkeypatch, capsys, tmp_path, "s001", "Study@123",
+                        "1", "0", db=db)
+    assert "CS101      38.5  Fail" in out
+
+
+def test_end_to_end_as_a_real_program(tmp_path):
+    """Run app.py as a separate process, exactly as a user would."""
+    import subprocess
+    import sys
+    from pathlib import Path
+    app_file = Path(__file__).resolve().parent.parent / "app.py"
+    result = subprocess.run(
+        [sys.executable, str(app_file), str(tmp_path / "e2e.db")],
+        input="admin\nAdmin@123\n1\n0\n", capture_output=True, text=True,
+        timeout=30, cwd=tmp_path)
+    assert result.returncode == 0
+    assert "Welcome, admin (admin)" in result.stdout
+    assert result.stderr == ""                       # no traceback

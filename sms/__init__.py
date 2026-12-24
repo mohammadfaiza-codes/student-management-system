@@ -1,1 +1,4 @@
-"""Student Management System - a layered prototype (UI -> logic -> database)."""
+"""Student Management System: a layered prototype.
+
+Layers: user interface (app.py) -> logic (this package) -> SQLite data.
+"""
