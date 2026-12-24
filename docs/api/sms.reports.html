@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module sms.reports</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="sms.html" class="white">sms</a>.reports</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:sms/reports.py">sms/reports.py</a></td></tr></table>
+    <p><span class="code">Module&nbsp;reports&nbsp;and&nbsp;CSV&nbsp;export&nbsp;(FR05).</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="csv.html">csv</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-export_report"><strong>export_report</strong></a>(report, path)</dt><dd><span class="code">Save&nbsp;a&nbsp;report's&nbsp;rows&nbsp;to&nbsp;a&nbsp;CSV&nbsp;file.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;report&nbsp;(dict):&nbsp;A&nbsp;report&nbsp;from&nbsp;:func:`module_report`.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;path&nbsp;(str):&nbsp;Where&nbsp;to&nbsp;write&nbsp;the&nbsp;CSV&nbsp;file.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;str:&nbsp;The&nbsp;path&nbsp;that&nbsp;was&nbsp;written.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;OSError:&nbsp;If&nbsp;the&nbsp;file&nbsp;cannot&nbsp;be&nbsp;written&nbsp;(e.g.&nbsp;no&nbsp;permission).</span></dd></dl>
+ <dl><dt><a name="-module_report"><strong>module_report</strong></a>(conn, user, module)</dt><dd><span class="code">Build&nbsp;the&nbsp;summary&nbsp;report&nbsp;for&nbsp;one&nbsp;module.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;conn&nbsp;(sqlite3.Connection):&nbsp;Open&nbsp;database&nbsp;connection.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;user&nbsp;(dict):&nbsp;The&nbsp;logged-in&nbsp;lecturer&nbsp;or&nbsp;administrator.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;module&nbsp;(str):&nbsp;Module&nbsp;code,&nbsp;e.g.&nbsp;``"CS101"``.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;dict:&nbsp;``module``,&nbsp;``students``,&nbsp;``average``,&nbsp;``passed``,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;``pass_rate``,&nbsp;``highest``,&nbsp;``lowest``&nbsp;and&nbsp;``rows``&nbsp;(one&nbsp;dict&nbsp;per<br>
+&nbsp;&nbsp;&nbsp;&nbsp;student,&nbsp;highest&nbsp;mark&nbsp;first).<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;AuthError:&nbsp;If&nbsp;the&nbsp;role&nbsp;cannot&nbsp;generate&nbsp;reports.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;If&nbsp;the&nbsp;module&nbsp;code&nbsp;is&nbsp;invalid&nbsp;or&nbsp;has&nbsp;no&nbsp;grades.</span></dd></dl>
+ <dl><dt><a name="-report_filename"><strong>report_filename</strong></a>(report)</dt><dd><span class="code">Return&nbsp;a&nbsp;safe&nbsp;file&nbsp;name&nbsp;for&nbsp;a&nbsp;report,&nbsp;e.g.&nbsp;``report_CS101.csv``.<br>
+&nbsp;<br>
+The&nbsp;module&nbsp;code&nbsp;has&nbsp;already&nbsp;been&nbsp;checked&nbsp;by&nbsp;:func:`validate_module`,<br>
+so&nbsp;it&nbsp;only&nbsp;contains&nbsp;letters&nbsp;and&nbsp;digits.</span></dd></dl>
+</td></tr></table>
+</body></html>

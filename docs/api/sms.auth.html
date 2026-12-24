@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module sms.auth</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="sms.html" class="white">sms</a>.auth</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:sms/auth.py">sms/auth.py</a></td></tr></table>
+    <p><span class="code">Authentication,&nbsp;account&nbsp;lockout&nbsp;and&nbsp;role&nbsp;permissions.<br>
+&nbsp;<br>
+Implements&nbsp;FR01&nbsp;(login),&nbsp;FR06&nbsp;(role-based&nbsp;access)&nbsp;and&nbsp;NFR01&nbsp;(salted<br>
+password&nbsp;hashes&nbsp;and&nbsp;lockout&nbsp;after&nbsp;repeated&nbsp;failed&nbsp;logins).<br>
+&nbsp;<br>
+Security&nbsp;notes:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;Passwords&nbsp;are&nbsp;never&nbsp;stored;&nbsp;only&nbsp;a&nbsp;PBKDF2-SHA256&nbsp;hash&nbsp;and&nbsp;a&nbsp;random<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;salt&nbsp;are&nbsp;saved.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;A&nbsp;failed&nbsp;login&nbsp;gives&nbsp;the&nbsp;same&nbsp;message,&nbsp;and&nbsp;takes&nbsp;about&nbsp;the&nbsp;same<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;time,&nbsp;whether&nbsp;or&nbsp;not&nbsp;the&nbsp;username&nbsp;exists,&nbsp;so&nbsp;usernames&nbsp;cannot&nbsp;be<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;discovered&nbsp;by&nbsp;trying&nbsp;them.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="hashlib.html">hashlib</a><br>
+</td><td class="multicolumn"><a href="hmac.html">hmac</a><br>
+</td><td class="multicolumn"><a href="secrets.html">secrets</a><br>
+</td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#Exception">builtins.Exception</a>(<a href="builtins.html#BaseException">builtins.BaseException</a>)
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="sms.auth.html#AuthError">AuthError</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="AuthError">class <strong>AuthError</strong></a>(<a href="builtins.html#Exception">builtins.Exception</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code">Raised&nbsp;for&nbsp;failed&nbsp;logins&nbsp;and&nbsp;for&nbsp;actions&nbsp;a&nbsp;role&nbsp;is&nbsp;not&nbsp;allowed.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="sms.auth.html#AuthError">AuthError</a></dd>
+<dd><a href="builtins.html#Exception">builtins.Exception</a></dd>
+<dd><a href="builtins.html#BaseException">builtins.BaseException</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Methods inherited from <a href="builtins.html#Exception">builtins.Exception</a>:<br>
+<dl><dt><a name="AuthError-__init__"><strong>__init__</strong></a>(self, /, *args, **kwargs)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<hr>
+Static methods inherited from <a href="builtins.html#Exception">builtins.Exception</a>:<br>
+<dl><dt><a name="AuthError-__new__"><strong>__new__</strong></a>(*args, **kwargs)<span class="grey"><span class="heading-text"> class method of <a href="builtins.html#Exception">builtins.Exception</a></span></span></dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;object.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<hr>
+Methods inherited from <a href="builtins.html#BaseException">builtins.BaseException</a>:<br>
+<dl><dt><a name="AuthError-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="AuthError-__reduce__"><strong>__reduce__</strong></a>(self, /)</dt><dd><span class="code">Helper&nbsp;for&nbsp;pickle.</span></dd></dl>
+
+<dl><dt><a name="AuthError-__repr__"><strong>__repr__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="AuthError-__setstate__"><strong>__setstate__</strong></a>(self, object, /)</dt></dl>
+
+<dl><dt><a name="AuthError-__str__"><strong>__str__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;str(self).</span></dd></dl>
+
+<dl><dt><a name="AuthError-add_note"><strong>add_note</strong></a>(self, object, /)</dt><dd><span class="code"><a href="builtins.html#Exception">Exception</a>.<a href="#AuthError-add_note">add_note</a>(note)&nbsp;--<br>
+add&nbsp;a&nbsp;note&nbsp;to&nbsp;the&nbsp;exception</span></dd></dl>
+
+<dl><dt><a name="AuthError-with_traceback"><strong>with_traceback</strong></a>(self, object, /)</dt><dd><span class="code"><a href="builtins.html#Exception">Exception</a>.<a href="#AuthError-with_traceback">with_traceback</a>(tb)&nbsp;--<br>
+set&nbsp;self.<strong>__traceback__</strong>&nbsp;to&nbsp;tb&nbsp;and&nbsp;return&nbsp;self.</span></dd></dl>
+
+<hr>
+Data descriptors inherited from <a href="builtins.html#BaseException">builtins.BaseException</a>:<br>
+<dl><dt><strong>__cause__</strong></dt>
+<dd><span class="code">exception&nbsp;cause</span></dd>
+</dl>
+<dl><dt><strong>__context__</strong></dt>
+<dd><span class="code">exception&nbsp;context</span></dd>
+</dl>
+<dl><dt><strong>__dict__</strong></dt>
+</dl>
+<dl><dt><strong>__suppress_context__</strong></dt>
+</dl>
+<dl><dt><strong>__traceback__</strong></dt>
+</dl>
+<dl><dt><strong>args</strong></dt>
+</dl>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-create_user"><strong>create_user</strong></a>(conn, username, password, role)</dt><dd><span class="code">Create&nbsp;a&nbsp;login&nbsp;account.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;conn&nbsp;(sqlite3.Connection):&nbsp;Open&nbsp;database&nbsp;connection.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;username&nbsp;(str):&nbsp;Unique&nbsp;login&nbsp;name.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;password&nbsp;(str):&nbsp;Plain-text&nbsp;password&nbsp;(only&nbsp;its&nbsp;hash&nbsp;is&nbsp;stored).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;role&nbsp;(str):&nbsp;``"admin"``,&nbsp;``"lecturer"``&nbsp;or&nbsp;``"student"``.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;If&nbsp;the&nbsp;role&nbsp;is&nbsp;not&nbsp;one&nbsp;of&nbsp;the&nbsp;known&nbsp;roles.</span></dd></dl>
+ <dl><dt><a name="-hash_password"><strong>hash_password</strong></a>(password, salt=None)</dt><dd><span class="code">Hash&nbsp;a&nbsp;password&nbsp;with&nbsp;salted&nbsp;PBKDF2-SHA256.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;password&nbsp;(str):&nbsp;The&nbsp;plain-text&nbsp;password.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;salt&nbsp;(str,&nbsp;optional):&nbsp;Hex&nbsp;salt.&nbsp;A&nbsp;new&nbsp;random&nbsp;16-byte&nbsp;salt&nbsp;is&nbsp;made<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;it&nbsp;is&nbsp;not&nbsp;given.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tuple[str,&nbsp;str]:&nbsp;``(hash_hex,&nbsp;salt_hex)``.</span></dd></dl>
+ <dl><dt><a name="-list_locked_accounts"><strong>list_locked_accounts</strong></a>(conn, user)</dt><dd><span class="code">Return&nbsp;the&nbsp;usernames&nbsp;of&nbsp;all&nbsp;locked&nbsp;accounts&nbsp;(administrators&nbsp;only).<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;conn&nbsp;(sqlite3.Connection):&nbsp;Open&nbsp;database&nbsp;connection.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;user&nbsp;(dict):&nbsp;The&nbsp;logged-in&nbsp;user.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;list[str]:&nbsp;Locked&nbsp;usernames&nbsp;in&nbsp;alphabetical&nbsp;order.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="#AuthError">AuthError</a>:&nbsp;If&nbsp;the&nbsp;user&nbsp;is&nbsp;not&nbsp;an&nbsp;administrator.</span></dd></dl>
+ <dl><dt><a name="-login"><strong>login</strong></a>(conn, username, password)</dt><dd><span class="code">Check&nbsp;a&nbsp;username&nbsp;and&nbsp;password&nbsp;and&nbsp;return&nbsp;the&nbsp;logged-in&nbsp;user.<br>
+&nbsp;<br>
+Each&nbsp;wrong&nbsp;password&nbsp;adds&nbsp;one&nbsp;to&nbsp;the&nbsp;account's&nbsp;failure&nbsp;counter;&nbsp;the<br>
+account&nbsp;is&nbsp;locked&nbsp;when&nbsp;it&nbsp;reaches&nbsp;``MAX_ATTEMPTS``.&nbsp;A&nbsp;correct&nbsp;login<br>
+resets&nbsp;the&nbsp;counter&nbsp;to&nbsp;zero.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;conn&nbsp;(sqlite3.Connection):&nbsp;Open&nbsp;database&nbsp;connection.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;username&nbsp;(str):&nbsp;The&nbsp;login&nbsp;name&nbsp;typed&nbsp;by&nbsp;the&nbsp;user.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;password&nbsp;(str):&nbsp;The&nbsp;password&nbsp;typed&nbsp;by&nbsp;the&nbsp;user.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;dict:&nbsp;``{"username":&nbsp;...,&nbsp;"role":&nbsp;...}``.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="#AuthError">AuthError</a>:&nbsp;If&nbsp;the&nbsp;details&nbsp;are&nbsp;wrong&nbsp;or&nbsp;the&nbsp;account&nbsp;is&nbsp;locked.</span></dd></dl>
+ <dl><dt><a name="-require"><strong>require</strong></a>(user, action)</dt><dd><span class="code">Stop&nbsp;an&nbsp;action&nbsp;if&nbsp;the&nbsp;user's&nbsp;role&nbsp;does&nbsp;not&nbsp;allow&nbsp;it&nbsp;(FR06).<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;user&nbsp;(dict):&nbsp;The&nbsp;logged-in&nbsp;user&nbsp;from&nbsp;:func:`login`.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;action&nbsp;(str):&nbsp;A&nbsp;permission&nbsp;name,&nbsp;e.g.&nbsp;``"record_grade"``.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="#AuthError">AuthError</a>:&nbsp;If&nbsp;the&nbsp;role&nbsp;does&nbsp;not&nbsp;have&nbsp;the&nbsp;permission.</span></dd></dl>
+ <dl><dt><a name="-unlock_account"><strong>unlock_account</strong></a>(conn, user, username)</dt><dd><span class="code">Unlock&nbsp;an&nbsp;account&nbsp;and&nbsp;reset&nbsp;its&nbsp;failure&nbsp;counter&nbsp;(administrators).<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;conn&nbsp;(sqlite3.Connection):&nbsp;Open&nbsp;database&nbsp;connection.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;user&nbsp;(dict):&nbsp;The&nbsp;logged-in&nbsp;user.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;username&nbsp;(str):&nbsp;The&nbsp;account&nbsp;to&nbsp;unlock.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="#AuthError">AuthError</a>:&nbsp;If&nbsp;the&nbsp;user&nbsp;is&nbsp;not&nbsp;an&nbsp;administrator.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;If&nbsp;no&nbsp;account&nbsp;has&nbsp;that&nbsp;username.</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>INVALID_LOGIN</strong> = 'Invalid username or password'<br>
+<strong>ITERATIONS</strong> = 100000<br>
+<strong>LOCKED</strong> = 'Account locked after too many failed attempts - contact an administrator'<br>
+<strong>MAX_ATTEMPTS</strong> = 3<br>
+<strong>PERMISSIONS</strong> = {'admin': {'generate_report', 'manage_students', 'unlock_accounts', 'view_students'}, 'lecturer': {'generate_report', 'record_grade', 'view_students'}, 'student': {'view_own_results'}}</td></tr></table>
+</body></html>

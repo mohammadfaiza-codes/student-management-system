@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module sms.database</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="sms.html" class="white">sms</a>.database</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:sms/database.py">sms/database.py</a></td></tr></table>
+    <p><span class="code">Data&nbsp;layer:&nbsp;SQLite&nbsp;connection&nbsp;and&nbsp;database&nbsp;schema&nbsp;(NFR04,&nbsp;NFR05).<br>
+&nbsp;<br>
+The&nbsp;CHECK&nbsp;and&nbsp;FOREIGN&nbsp;KEY&nbsp;rules&nbsp;are&nbsp;a&nbsp;second&nbsp;line&nbsp;of&nbsp;defence:&nbsp;even&nbsp;if<br>
+application&nbsp;code&nbsp;had&nbsp;a&nbsp;bug,&nbsp;the&nbsp;database&nbsp;itself&nbsp;would&nbsp;refuse&nbsp;a&nbsp;mark<br>
+outside&nbsp;0-100&nbsp;or&nbsp;a&nbsp;grade&nbsp;for&nbsp;a&nbsp;student&nbsp;who&nbsp;does&nbsp;not&nbsp;exist.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="sqlite3.html">sqlite3</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-get_connection"><strong>get_connection</strong></a>(path='sms.db')</dt><dd><span class="code">Open&nbsp;(or&nbsp;create)&nbsp;the&nbsp;SQLite&nbsp;database.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;path&nbsp;(str):&nbsp;Database&nbsp;file.&nbsp;``":memory:"``&nbsp;gives&nbsp;a&nbsp;temporary<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;database,&nbsp;which&nbsp;the&nbsp;tests&nbsp;use.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;sqlite3.Connection:&nbsp;Rows&nbsp;can&nbsp;be&nbsp;read&nbsp;like&nbsp;dicts&nbsp;(``row["name"]``)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;and&nbsp;foreign&nbsp;keys&nbsp;are&nbsp;enforced.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;sqlite3.Error:&nbsp;If&nbsp;the&nbsp;file&nbsp;cannot&nbsp;be&nbsp;opened.</span></dd></dl>
+ <dl><dt><a name="-init_db"><strong>init_db</strong></a>(conn)</dt><dd><span class="code">Create&nbsp;the&nbsp;tables&nbsp;if&nbsp;they&nbsp;do&nbsp;not&nbsp;exist&nbsp;yet&nbsp;(safe&nbsp;to&nbsp;run&nbsp;again).</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>SCHEMA</strong> = '<span class="repr">\n</span>CREATE TABLE IF NOT EXISTS users (<span class="repr">\n</span>    username...ername),<span class="repr">\n</span>    PRIMARY KEY (student_id, module)<span class="repr">\n</span>);<span class="repr">\n</span>'</td></tr></table>
+</body></html>

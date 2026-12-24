@@ -2,3 +2,10 @@ __pycache__/
 *.pyc
 sms.db
 report_*.csv
+
+# LO5 tooling output
+.coverage
+htmlcov/
+.pytest_cache/
+report_*.csv
+ci.db
